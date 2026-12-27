@@ -141,3 +141,9 @@ replace 4:BE66-BE86 at_devil.s
 replace 4:A5AD-A5B1 at_knight.s
 replace 4:AE89-AE8D at_satan.s
 replace 7:D38D-D395 at_clock.s
+
+; --- ENHANCED on the title (tools/ribbon.py): only data
+replace 0:9CC0-9E5F ribbon_tiles.inc
+replace 3:8302-830E ribbon_row1.inc
+replace 3:8316-8322 ribbon_row2.inc
+replace 7:C80C-C80F title_text.s

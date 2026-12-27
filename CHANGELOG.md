@@ -2,6 +2,12 @@
 
 The ROM is always called `Ghosts'n Goblins - Enhanced.nes`.
 
+## Build 13, 2026-12-27, CRC32 9FE980A2
+Only the title; the program is that of build 12, no instruction has changed.
+- Title: ENHANCED stands in the lower line of the frame around the logo, white to red with a blue shadow like the logo itself (asked for by the
+  user, who chose this version out of three). It is there with both sets of colours.
+- `test/title.py`: the title of the original and ours differ in nothing else, and no other picture of the game does.
+
 ## Build 12, 2026-12-27, CRC32 897F7479
 Only the arcade look; the program is that of build 11 except for the choice of one palette.
 - Graveyard: the tombstones that stop Arthur have the colour of his armour now, and fence and crosses behind them are dark (asked for by the user

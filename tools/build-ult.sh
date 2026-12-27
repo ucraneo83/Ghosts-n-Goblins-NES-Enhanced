@@ -11,6 +11,7 @@ python3 -I tools/sprites.py "$ROM" $W/sprites.inc
 python3 -I tools/arthur.py "$ROM" $W/arthur.inc
 python3 -I tools/vector.py "$ROM" $W
 python3 -I tools/sprites.py "$ROM" $W/sprites_rev.inc --reversed > /dev/null
+python3 -I tools/ribbon.py "$ROM" $W
 python3 -I tools/art.py "$ROM" $W
 ca65 -g -I src -I $W src/ultimate.s -o $W/gng-ult.o
 ca65 -g -I src -I $W -D REV=0 src/engine.s -o $W/engine.o

@@ -1,7 +1,7 @@
 # The arcade look
 
 Phase 5, first part, 2026-12-27. `src/look.s` (colours), `tools/art.py` (tiles), `src/engine.s` (sprites), `src/fixed2.s` and
-`src/kernel.s` (where the original meets them). Test: `test/look.py`.
+`src/kernel.s` (where the original meets them). Tests: `test/look.py`, `test/title.py`.
 
 COLORS in the options changes between ARCADE and NES. NES is the original picture: its own colours and tiles.
 
@@ -66,6 +66,14 @@ new tile, the corner of the weapon's frame.
 The devil needs other palette lists as well. They are ours, $22 to $29 (`tools/sprites.py`); `devil_look` in `src/fixed2.s` chooses them.
 To make room, the lists of the sprite engine are now woven into each other: it reads only every fourth byte.
 
+## ENHANCED on the title (in both looks)
+`tools/ribbon.py` makes it out of `src/title_ribbon.txt`, our own drawing. Only data changes, no code, so the title takes no longer:
+- The word lies in the last two lines of the logo's own map (bank 3): the lower line of the frame and an empty one.
+- Its 25 tiles take the numbers from `$CC` on. The logo, the small print and the travel map, which use the same set, never show them; every stage loads
+  a whole set of its own.
+- The lower half lies in the palette of the menu, whose letters use only one of three colours. The two others, grey before, are now the red and
+  the blue of the logo. There is no place left for white, so the letters have turned red before the lower half begins.
+
 ## Sprites (in both looks, at 60)
 - **Arthur does not flicker any more.** The NES shows 8 sprites on a line, and the game reverses their order in every frame, so
   that they take turns. Arthur was in the middle and vanished in every other frame when it got crowded. Now he
@@ -82,6 +90,8 @@ To make room, the lists of the sprite engine are now woven into each other: it r
 | From the title over the intro into the game, and in all sections: every palette on the screen comes from the tables of the arcade look | yes; build 6 fails here, in the intro |
 | Every kind of enemy in the lists of all sections: each recoloured tile is drawn with the palette it was made for | yes; builds 7 and 8 fail here, at Satan |
 | The graveyard walked through and back: every stone that stops Arthur is light, everything he walks past is dark; mountains and water always have their colours | yes; build 11 fails here |
+| The title of the untouched original beside ours, with and without CONTINUE | equal in every dot, except for the word |
+| Ours with and without the data of the word: demo, two players, the file screen, all stages with both endings | same memory and same picture in every frame, except for the word on the title |
 | COLORS changed in the middle of play | the picture follows within half a second |
 | One page of sprites against the original engine, with Arthur first | same sprites, same places |
 

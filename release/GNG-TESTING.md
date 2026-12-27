@@ -1,6 +1,6 @@
 # Ghosts'n Goblins - Enhanced: testing guide
 
-Build 12, CRC32 897F7479, 2026-12-27. File: `Ghosts'n Goblins - Enhanced.nes`.
+Build 13, CRC32 9FE980A2, 2026-12-27. File: `Ghosts'n Goblins - Enhanced.nes`.
 
 The 1986 NES game at 60 pictures a second instead of 20, with three save files, colours after the arcade game and an easier setting. Levels, enemies, music and Arthur's jump are the original's. How to run it, the buttons and the list of builds are in `GNG-README.txt`.
 
@@ -10,13 +10,13 @@ The 1986 NES game at 60 pictures a second instead of 20, with three save files, 
 To see the real ending you have to finish the game twice, as in the original: after the first time it sends you back to the beginning.
 
 ## What to try
-1. **First start.** Choose 1 PLAYER, an empty file, and watch the intro. Does Arthur put on steel armour?
+1. **First start.** The title says ENHANCED in the frame below the logo (new in build 13). Can you read it well on your screen? Then choose 1 PLAYER, an empty file, and watch the intro. Does Arthur put on steel armour?
 2. **Smoothness.** Walk, jump and climb, then press SELECT: the picture changes to the original 20 a second. Press it again for 60. The speed of the game must be the same with both.
 3. **Saving.** Go past the middle of a stage; the frame around the weapon blinks when the game saves. Close the emulator completely, start again and choose CONTINUE. You should be at the beginning of that section with your weapon, lives and score.
 4. **Files.** Copy one, erase one, start another one. Is the right one still there afterwards?
 5. **Game over.** Lose all lives, then use CONTINUE: same section, 3 lives (EASY: 5), score 0.
 6. **EASY and NORMAL.** Is EASY easy enough, or too easy? Lives count from the next new game, everything else at once.
-7. **Graveyard, new in build 12.** With COLORS: ARCADE the tombstones that stop Arthur are as light as his armour, fence and crosses are dark. Can you tell at once what is in your way? Are there other stages where you cannot?
+7. **Graveyard, changed in build 12.** With COLORS: ARCADE the tombstones that stop Arthur are as light as his armour, fence and crosses are dark. Can you tell at once what is in your way? Are there other stages where you cannot?
 8. **Colours.** Look at every stage with COLORS: ARCADE. Does something have a strange colour, or parts of one figure that do not belong together?
 9. **Bosses.** Fight them to the end, both at 60 and at 20 if you like. This is the part our tests cover least.
 10. **Two players.** It should work as in the original. It is not saved.

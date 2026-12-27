@@ -3,7 +3,7 @@ GHOSTS'N GOBLINS - ENHANCED (NES)
 The 1986 NES game (USA version), improved for the NES itself: 60 pictures a second instead of 20 at the same
 game speed, three save files with autosave, colours after the arcade game, and an easier setting.
 
-Current build: 12, CRC32 897F7479, 2026-12-27
+Current build: 13, CRC32 9FE980A2, 2026-12-27
 
 FILES
   Ghosts'n Goblins - Enhanced.nes  the game. It always has this name, so your saves keep working with new builds
@@ -69,3 +69,4 @@ BUILDS
   10  64BB0099   2026-12-27   ice palace and water blue instead of turquoise
   11  59E9F21F   2026-12-27   DIFFICULTY: NORMAL or EASY
   12  897F7479   2026-12-27   graveyard: the tombstones that stop Arthur are light, fence and crosses dark
+  13  9FE980A2   2026-12-27   ENHANCED on the title, in the manner of the logo; the game itself is that of build 12
