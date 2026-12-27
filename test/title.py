@@ -3,7 +3,7 @@
 
 "Ribbon" is the place of 104 x 16 dots in which it stands, in the lower line of the frame around the logo.
 
-    python3 test/title.py [picture demo files two cross lance]      nothing named: all
+    python3 test/title.py [picture demo files two cross lance]      nothing named: all; cross:nes, cross:arcade: with one set of colours
 
 picture  the untouched original beside the enhanced ROM: all dots of the title outside of the ribbon are equal, inside are the
          letters of src/title_ribbon.txt. With and without CONTINUE, in both looks. In the ROM only the ribbon's places differ
@@ -216,7 +216,8 @@ if __name__ == "__main__":
         elif part == "files":
             files()
         else:
-            for Same.look in (None, "nes"):
-                story(without(), data, part, 2, True, Same)
+            name, _, look = part.partition(":")
+            for Same.look in {"": (None, "nes"), "arcade": (None,), "nes": ("nes",)}[look]:
+                story(without(), data, name, 2, True, Same)
     print("PASSED" if not fails else "FAILED")
     sys.exit(1 if fails else 0)
