@@ -1,0 +1,143 @@
+; Places of the original that our source replaces. Format: tools/disasm.py.
+
+; --- board: UNROM -> MMC3
+replace 7:C000-C0C8 kernel.s      ; was the bank table and the reset code
+replace 7:FFE8-FFF9 stub.s        ; was unused
+replace 7:FFFA-FFFF vectors.s
+
+; --- sprite engine
+replace 7:C103-C10F nmi_oam.s
+replace 7:F34F-F366 sprite_task.s
+
+; --- 30 pictures a second
+replace 7:C37D-C3A8 idle.s
+replace 7:C20C-C21A nmi_scroll.s
+replace 7:C267-C26F nmi_end.s
+
+; every bank switch of the original, all with the bank number in A
+call 7:C22B map_bank              ; NMI: to the sound driver, `bank` stays as it is
+call 7:C234 map_bank              ; NMI: back to `bank`
+call 7:C3FC set_bank
+call 7:C413 set_bank
+call 7:CB68 set_bank
+call 7:CB85 set_bank
+call 7:CD9D set_bank
+call 7:CDC0 set_bank
+call 7:CE06 set_bank
+call 7:CE9C set_bank
+call 7:CECE set_bank
+call 7:CF77 set_bank
+call 7:CF95 set_bank
+call 7:CFBA set_bank
+call 7:D109 set_bank
+call 7:D448 set_bank
+call 7:D587 set_bank
+call 7:D592 set_bank
+call 7:E42B set_bank
+call 7:E461 set_bank
+call 7:E478 set_bank
+call 7:E4A4 set_bank
+call 7:E57A set_bank
+call 7:E65F set_bank
+call 7:EA60 set_bank
+call 7:EA6F set_bank
+call 7:ED65 set_bank
+call 7:ED6E set_bank
+
+; --- Arthur and the camera in ticks of any length
+move 7:DA71-E078 fixed2.s         ; to bank 9; three routines that others call stay: $E079, $E166, $E317
+move 7:E0BE-E165 share.s
+move 7:E171-E316 tables.s
+replace 7:F367-F37E objects.s
+replace 7:E4E5-E4F2 arthur_end.s
+
+; the end of his tick, waiting, the end of the task
+call 7:DAD9 a_yield
+call 7:E1AC a_yield
+call 7:E1D1 a_yield
+call 7:E1D4 a_yield
+call 7:E423 a_yield
+call 7:E4DF a_yield
+call 7:E4F6 a_yield
+call 7:E528 a_yield
+call 7:E1E4 a_sleep
+call 7:E473 a_sleep
+call 7:E4B1 a_sleep
+call 7:E525 a_sleep
+call 7:E558 a_sleep
+call 7:E1EB a_end
+call 7:E4D0 a_end
+call 7:E55F a_end
+
+; how far
+call 7:DB84 a_move                ; walking, climbing, jumping
+call 7:E288 a_move                ; falling
+call 7:E532 a_move                ; walking by himself
+call 7:DF04 a_rise                ; was ldy $0607,x
+asm  7:DF0B sbc a:a_step          ; was sbc $DEFD,y
+asm  7:DF27 sbc a:a_step          ; the camera goes up with him
+call 7:DF33 a_fall                ; was ldy $0607,x
+asm  7:DF36 nop | nop | nop       ; was lda $DEFD,y
+call 7:DED1 a_fall7
+call 7:E27D a_fall7
+call 7:E2B2 a_fall6
+asm  7:DBE9 cmp cam_max           ; was #7
+asm  7:DBED lda cam_max
+asm  7:DBF2 cmp cam_min           ; was #$F8
+asm  7:DBF6 lda cam_min
+asm  7:DC26 cmp cam_max
+asm  7:DC2A lda cam_max
+asm  7:DC2F cmp cam_min
+asm  7:DC33 lda cam_min
+
+; his counters
+call 7:DDFC a_start607
+call 7:E1F8 a_start607
+call 7:DE51 a_dec607
+call 7:E237 a_dec607
+call 7:DB4D a_inc607
+call 7:DDB2 a_inc607
+call 7:DE97 a_inc607
+call 7:E25B a_inc607
+call 7:E2DE a_inc607
+call 7:E4D6 a_inc607
+call 7:E53B a_inc607
+call 7:DFED a_inc647
+call 7:E337 a_inc647
+call 7:E3BE a_inc647
+call 7:E0AA a_inc_pose
+
+; --- faster: speed x direction, place on the screen (move.s)
+replace 7:EFDA-EFDD vector_head.s
+replace 7:F0A3-F0A5 test_head.s
+replace 7:F181-F183 draw_head.s
+
+; --- saving (save.s, files.s, save_hooks.s)
+asm  7:C550 jmp title_new         ; was jmp $C5F2
+replace 7:C553-C556 at_continue.s
+replace 7:C8EC-C8F3 at_begin.s
+call 7:C90C save_end
+call 7:C94D save_end
+call 7:C966 save_end
+replace 7:D343-D348 at_point.s
+replace 7:D48A-D48F at_stage.s
+
+; --- the arcade look (look.s, tools/art.py)
+call 7:C0E3 chr_add
+call 7:E5C0 chr_add
+call 7:E630 chr_add
+asm  7:D87F jmp look_palette
+call 7:C7F5 title_palette
+call 7:D035 map_palette
+asm  7:CB93 jmp ready_palette
+replace 7:F838-F83C at_zombie1.s
+replace 7:F8BF-F8C3 at_zombie.s
+replace 7:F8B3-F8B7 at_hatch.s
+call 7:CEEF intro_palette
+call 7:D14A intro_palette
+replace 7:EDA2-EDA6 at_demon.s
+replace 4:BCF7-BCFB at_devil1.s
+replace 4:BE66-BE86 at_devil.s
+replace 4:A5AD-A5B1 at_knight.s
+replace 4:AE89-AE8D at_satan.s
+replace 7:D38D-D395 at_clock.s

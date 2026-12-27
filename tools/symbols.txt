@@ -1,0 +1,168 @@
+; Names, comments and entry points for tools/disasm.py. Format: see Dis.load.
+; Origin of each line: [own] read by us in the code; [FK] address published in the
+; Fair Knight project's NES/ROM-MAP.md (github.com/andrewjose/fair-knight), still to be
+; checked by us unless it also says own.
+
+ram 00 cur_task      ; [own] task running now, 0-$10 in steps of 2
+ram 02 task_state    ; [own] bit 7 = used, bit 6 = asleep, bit 0 = held
+ram 03 task_sp       ; [own] saved stack pointer of each task
+ram 12 task_wait     ; [own] frames left to sleep, low
+ram 13 task_wait_hi  ; [own]
+ram 31 ppuq_len      ; [own] bytes waiting in ppu_queue
+ram 38 ppuctrl_copy  ; [own]
+ram 39 ppumask_copy  ; [own]
+ram 30 spr_hud       ; [ours] bit 7: the careful path draws the score (the original engine used this byte too)
+ram 32 tick_len      ; [ours] frames of this tick
+ram 33 shown_x       ; [ours] scroll position on the screen
+ram 36 shown_y       ; [ours]
+ram 3C shown_ctrl    ; [ours] PPUCTRL that goes with it
+ram 3F phase         ; [ours] 0: 60 ticks; 3: a tick as in the original (smooth.s)
+ram 62 beat_t        ; [ours] frame of the beat, 0 .. 2: the part that ran last
+ram B2 elapsed       ; [ours] frames since the last tick
+ram BE part_first    ; [ours] first part of this tick
+ram CB part_now      ; [ours]
+ram EC cor_px        ; [ours] 3 x: way of the camera since the part ran
+ram EF ride_part     ; [ours] the part with the platform that carries Arthur; $FF none
+ram 047F old_x       ; [ours] 21 x, from 1: place on the screen after the decision before the last
+ram 0494 old_y       ; [ours] 21 x, from 1
+ram 04A9 part_of     ; [ours] 21 x, from 1: 0 .. 2, $FF: none yet
+ram 04BF cam_px      ; [ours] 3 x: scroll position when the part ran
+ram 04C2 cam_py      ; [ours] 3 x
+ram 04C5 step_px     ; [ours] 3 x: way of the camera between its last two runs, + FAR
+ram 04C8 step_py     ; [ours] 3 x
+ram 04CB lag_p       ; [ours] 3 x: which part of lag_table
+ram 04CE classic     ; [ours] 1: 20 ticks a second as in the original
+ram 04CF select_old  ; [ours]
+ram 071A pad_old     ; [ours] START of both pads in the last tick
+ram 071B pad_seen    ; [ours] START pressed since the main task looked (and one byte of work space)
+ram 071D cor_py      ; [ours] 3 x
+ram 06D4 main_due    ; [ours] not 0: the main task runs in this tick
+ram 06D5 parts_left  ; [ours]
+ram F5 ride_ex       ; [ours] his last way on it
+ram FF part_tmp      ; [ours]
+ram 4D0 stamp        ; [ours] 2 x: serial number of the last save
+ram 7FE cur_slot     ; [ours] file of this game, $FF: none
+ram 7FF save_flags   ; [ours] $80 no autosave, $40 begin with 20 ticks, $20 original colours, $10 difficulty easy, $01 the score of a file is still to come
+ram 01 spr_low      ; [ours] engine.s: where Arthur begins in page 3, the others may not go below
+ram 7FD ride_lost    ; [ours] platform flags that no part has claimed yet
+ram FC ride_ey       ; [ours]
+ram 0631 obj_type    ; [FK]
+ram 7D cam_max       ; [ours] the camera moves less than this in a tick
+ram 7E cam_min       ; [ours] and not less than this
+ram 82 thirds        ; [ours] thirds of a step in this tick: 3 or 2
+ram 97 a_frac        ; [ours] Arthur: thirds done of the present step
+ram 98 a_wrap        ; [ours] 1: his last tick finished a step
+ram 99 a_step        ; [ours]
+ram 9A pend_x        ; [ours] what a platform gave him and he has not got yet
+ram 9C pend_y        ; [ours]
+ram A1 save_x        ; [ours]
+ram A4 save_y        ; [ours]
+ram A5 a_tab         ; [ours] part of the jump tables for `thirds`
+ram B0 a_set         ; [ours] thirds, times 4
+ram 3A oam_flip      ; [ours] 1: the NMI changes the sprite page every time; 0: it stays with oam_page
+ram 3B oam_shown     ; [ours] the page the NMI sent last
+ram 3D scroll_x      ; [own]
+ram 3E scroll_y      ; [own]
+ram 42 pad           ; [own] A B Select Start Up Down Left Right = bit 7..0
+ram 43 pad_new_a     ; [own] as pad, but A only in the first frame
+ram 46 nmi_sp        ; [own] stack pointer kept by the NMI
+ram 4D frame_count   ; [own] +1 every frame unless $80 is set
+ram 56 attr_dst      ; [own] PPU address of the next attribute row
+ram 58 attr_src      ; [own] where it is in RAM: $0400-$047F
+ram 8B warm_mark     ; [own] $14 $22 after the first start: RESET then keeps $8D and up
+ram A3 menu_row      ; [own] title menu line
+ram BB can_continue  ; [FK]
+ram 4E vblanks       ; [own] frames since the last tick
+ram 4F ppuq_hold     ; [own] not 0: the NMI leaves ppu_queue alone
+ram 50 colq_ready    ; [own] col_queue is to be sent
+ram 51 rowq_ready    ; [own] row_queue is to be sent
+ram B1 oam_page      ; [own] 2 or 3, changes at every NMI
+ram C7 bank          ; [own] bank to be put back by the NMI
+ram C8 stage_bank    ; [FK] bank of the stage data
+ram CD tick_frames   ; [own] frames per tick: 2 in menus, 3 in play [FK]
+ram 04D0 task_x      ; [own]
+ram 04D1 task_y      ; [own]
+ram 04F0 obj_flags   ; [FK]
+ram 0509 obj_draw_y  ; [FK]
+ram 0522 obj_frame   ; [FK]
+ram 053B obj_attr    ; [FK]
+ram 0554 obj_draw_x  ; [FK]
+ram 0599 obj_y       ; [FK]
+ram 05AF obj_x       ; [FK]
+ram 0720 ppu_queue   ; [own] address high, low, count, bytes ..; $FF ends it
+ram 07A6 row_queue   ; [own] as ppu_queue, 0 ends it
+ram 07D8 col_queue   ; [own] the same, written downwards (+32)
+
+data 7:C000 bank_table  ; [own] byte n holds n: bank writes go here, no bus conflict
+code 7:C2BC task_start  ; [own] A = task
+code 7:C2FA task_end    ; [own] the running task ends itself
+code 7:C303 task_stop   ; [own] A = task
+code 7:C313 task_sleep  ; [own] sleep $22/$23 frames
+code 7:C336 task_yield  ; [own] run on in the next tick
+code 7:C395 sched_done  ; [own] no task left in this tick
+code 7:C37D sched_next  ; [own] look for the next task that can run
+code 7:C39C sched_idle  ; [own] all tasks done: wait until vblanks >= tick_frames
+data 7:C3BC task_stack_top
+words 7:C3CE 7 +1 task_entry_table ; [own] tasks 2-$E, entered by RTS
+code 7:C278 read_pads   ; [own]
+code 7:DA71 arthur_start  ; [own] the task of Arthur
+code 7:EFDE vector_slow   ; [own] the original multiplication, after its first two instructions
+code 7:EECF ppu_queue_add ; [FK]
+code 7:ED72 sound_reset   ; [own] clears $0680-$06CF and the sound registers; no bank needed
+
+; entries reached from the fixed bank with a bank switched in
+code 4:8000 sprite_engine ; [FK] builds the sprite page
+code 2:8400 spawners      ; [FK] seven enemy generators
+code 3:8380 sound_tick    ; [own] called by the NMI
+code 3:8383 sound_start   ; [own]
+
+; reached through pointers (object, enemy and task tables); found by running the game
+code 4:9D5F
+code 4:9DA2
+code 4:9E32
+code 4:9EC0
+code 4:9FB0
+code 4:A530
+code 4:A66A
+code 4:A89E
+code 4:AA4F
+code 4:ABC1
+code 4:B45B
+code 4:B56F
+code 4:B707
+code 4:B85A
+code 4:B9AD
+code 4:BA09
+code 4:BB8C
+code 4:BBEE
+code 4:BC9C
+code 4:BCF2
+code 4:BF0B
+code 7:D670
+code 7:D673
+code 7:D692
+code 7:D6A9
+code 7:D6B9
+code 7:D6F1
+code 7:D71B
+code 7:D72B
+code 7:D804
+code 7:EB75
+code 7:F3C0
+code 7:F41C
+code 7:F461
+code 7:F49C
+code 7:F4BC
+code 7:F4C6
+code 7:F524
+code 7:F7BE
+code 7:F8E9
+code 7:F93D
+code 7:FA9C
+code 7:FBC4
+code 7:FF7E
+
+; bank 1 is put in at $D442 before these three calls
+code 1:8450 round_done    ; [own] called at $D477 when section 14 is passed, not in round 2
+code 1:84DB no_cross      ; [own] called at $D45A: stage 6 done without the cross
+code 1:8545 game_done     ; [own] called at $D47D: round 2 done

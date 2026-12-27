@@ -1,0 +1,10 @@
+# never publish: the ROM and everything made from it
+/roms/
+/build/
+*.nes
+*.fds
+*.unf
+*.sav
+*.srm
+*.cdl
+__pycache__/

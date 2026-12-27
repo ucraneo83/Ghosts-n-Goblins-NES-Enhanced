@@ -1,0 +1,92 @@
+# The arcade look
+
+Phase 5, first part, 2026-12-27. `src/look.s` (colours), `tools/art.py` (tiles), `src/engine.s` (sprites), `src/fixed2.s` and
+`src/kernel.s` (where the original meets them). Test: `test/look.py`.
+
+COLORS in the options changes between ARCADE and NES. NES is the original picture: its own colours and tiles.
+
+## The reference
+`tools/arcade/` runs a set of the arcade ROMs that the player owns (`roms/arcade/gng.zip`, never part of the project) and shows any
+scene with its real colours: a 6809, the memory map, two tile layers, sprites and the palette, written for this purpose. It is only
+something to look at. **No graphics of the arcade game are in the ROM or in this project;** every changed tile is made from the NES
+tile by a rule.
+
+Build 6 chose the colours by eye, from small pictures. That was not good enough: the intro was forgotten, the castle was bright purple and
+the throne hall white. For build 7 Arthur was flown through the first four stages of the arcade game, for build 9 also up through both stages of
+the castle; the main colours of about 40 surfaces were read there, and for each the nearest colour of the NES was calculated (distance in CIELAB), also for fine mixes of two
+colours of similar brightness.
+
+## Colours
+One table of 32 colours for each section: the background and, new, the sprites.
+
+| | NES | Arcade look |
+|---|---|---|
+| Graveyard | bright grass, olive earth, light stones | olive grass, brown earth, grey stones and mountains as dark as in the arcade |
+| Forest | olive trunks, light treetops | brown trunks, dark treetops with light leaves |
+| Water | blue | light blue waves on dark blue |
+| Ice palace | pale violet | blue towers with dark edges and a light middle, white snow |
+| Town | pale orange, light grey | brown brick, grey walls, dark teal window glass, mossy roof |
+| Hill, cave | yellow green | tan rock, dark brown wall |
+| Teal cave | blue | teal rock in front of a dark green wall |
+| Bridge | pink sea | red flames on orange, moving; tan ceiling, brown bridge |
+| Castle | bright pink floors | mauve floors, tan rock |
+| Throne hall | magenta, white blocks | dark red, grey blocks and pillars |
+| Arthur | white, black lines, pink skin | steel, dark grey shading, brown beard, tan skin; also in the intro and the ending |
+| Zombies | red clothes, blue hair | blue clothes, red hair |
+| Flying knights | pale, red cross | violet armour, light on its upper edges, white shield with a violet cross |
+| Small devils (town) | white and blue | violet, light from above, red wings |
+| Dragon | blue | dark violet |
+| Demon of the intro, Satan in the castle | white cape | dark violet cape, white horns and claws |
+| Final devil | pale blue body | cream-coloured body, red cape |
+| Title, map | pink logo, olive hills | logo white to red with a blue shadow, in a red frame; brown hills, blue water |
+
+Checked and left as they are, because the arcade has the same: the giants (light grey with red armour), bats, the small winged imps of the ice palace, the
+skulls. Crows are blue in the graveyard and red in the town there; on the NES they appear only in the town, and are red. The skin-coloured
+giants of the arcade's town do not exist on the NES. Shading was tried on the giants and left out: at this size it looks restless.
+
+**Violet comes with the dragon and with Satan.** They share their palette with the lance, the bats and the imps, which are blue. `look_colours` looks whether
+one of them is among the objects and takes the lines with violet only then.
+
+- **Fire and water move.** The game sends its colours every 12 frames anyway; two of them change in a rhythm of four steps. In the ice
+  palace the water stands still, because parts of the towers use the same colours.
+- **Colours that the NES does not have** are mixed finely out of two, one dot in two or one in four, as long as both are about equally
+  bright: tan rock (orange brown and grey), mauve floors (red violet and grey), earth, treetops, teal rock.
+
+## Tiles
+The original reads all its tiles from the banks 0, 5 and 6. The banks 12, 13 and 14 hold complete copies with our changes, and the
+option decides from which ones the game reads. Changed: the zombie, the final devil's body and the
+demon (colour numbers exchanged, so that they can use another palette), the surfaces with mixed colours, and one
+new tile, the corner of the weapon's frame.
+
+The devil needs other palette lists as well. They are ours, $22 to $29 (`tools/sprites.py`); `devil_look` in `src/fixed2.s` chooses them.
+To make room, the lists of the sprite engine are now woven into each other: it reads only every fourth byte.
+
+## Sprites (in both looks, at 60)
+- **Arthur does not flicker any more.** The NES shows 8 sprites on a line, and the game reverses their order in every frame, so
+  that they take turns. Arthur was in the middle and vanished in every other frame when it got crowded. Now he
+  has the first place in both orders; only the others take turns. He is also always in front.
+- With 20 ticks (the original) the order is the original one.
+- Arcade look: the weapon is in a frame and the spare lives are shown at the left, as in the arcade. Six sprites, left out when
+  there is no room. The frame blinks for about a second when the game saves.
+
+## Proof
+| Test | Result |
+|---|---|
+| The same play in both looks: state of the game, background map, places of all sprites, in every frame | equal |
+| Writes to the picture memory while the picture is drawn | none |
+| From the title over the intro into the game, and in all sections: every palette on the screen comes from the tables of the arcade look | yes; build 6 fails here, in the intro |
+| Every kind of enemy in the lists of all sections: each recoloured tile is drawn with the palette it was made for | yes; builds 7 and 8 fail here, at Satan |
+| COLORS changed in the middle of play | the picture follows within half a second |
+| One page of sprites against the original engine, with Arthur first | same sprites, same places |
+
+One mistake of the first version is worth remembering. The game makes a random number out of whatever is left in a register
+after it has sent its colours. A routine of ours left something else there, and enemies would have appeared differently in the arcade look.
+`test/look.py` found it. `look_palette` now gives all registers back as the original does.
+
+## Not done
+- The outlines of all figures are those of the NES game. Knights and small devils got new light and shade inside; only 1 to 11 tiles of each enemy set are free, too few for larger or more detailed figures.
+- More than 8 sprites on a line still take turns, except Arthur.
+- Not seen on a real television or console. The mixed colours depend on the screen: with very large, sharp pixels they can be seen as a pattern.
+  On an old television they should blend, says `test/tv.py`. It calculates the composite signal of the NES and turns it back into colours. All mixes
+  keep their hue there, the rock gets a little warmer, and the patterns disappear. That calculation also showed the towers of the ice palace in green;
+  they are mixed out of two blues since build 10. It is a calculation, not a measurement.
