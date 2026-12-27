@@ -302,9 +302,9 @@ def section(a, b, sec, frames, seed, real):
     return p.report(f"section {sec}, seed {seed}{'' if alive else ', can die'}")
 
 
-def story(a, b, name, seed, real, make=Pair):
+def story(a, b, name, seed, real, make=None):
     """long runs through the parts outside of normal play"""
-    p = make(a, b, real)
+    p = (make or Pair)(a, b, real)      # (looked up now: smooth.py and sprites.py put another class in the place of Pair)
     ram = p.g[0].ram
     for g in p.g:
         g.prof(True, True)
