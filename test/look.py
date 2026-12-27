@@ -3,12 +3,15 @@
 
     python3 test/look.py [--sections 0,3,intro] [--frames N]
     python3 test/look.py --figures 0,1,2
+    python3 test/look.py --stones
 
 The same ROM runs twice with the same buttons, once with COLOURS: NES and once with COLOURS: ARCADE. In every frame the
 state of the game, the background map and the places of all sprites must be equal; only colours and the
 tiles that tools/art.py changed may differ. Then the option is changed in the middle of play.
 "intro" plays from the title over PLAYER 1 READY, the intro and the map into the game. There, and in all sections, every
 colour that the arcade look shows must come from its own tables: a scene that was forgotten shows up here.
+--stones walks through the graveyard and back: every stone that stops Arthur is light, all that he walks past is dark, and
+the mountains and the water have their colours whenever they are on the screen.
 """
 import argparse
 import os
@@ -136,6 +139,72 @@ def figures(sec, frames):
     return ok
 
 
+ROUND, LEANING = range(0xE0, 0xE4), range(0xC4, 0xC8)            # the stones of the graveyard that stop Arthur
+BEHIND = [*range(0x26, 0x2E), *range(0xC0, 0xC4), 0xF0, 0xF1]     # fence and crosses
+MOUNTAIN, WATER, LIGHT, DARK = range(0x04, 0x1C), range(0x00, 0x04), 0x32, (0x0F, 0x2D, 0x0A)
+
+
+def stones():
+    g = Nes(ULT)
+    g.look = None
+    g.step(200)
+    g.press("start", 6, 0)
+    for _ in range(2500):
+        g.step()
+        if g.ram[0xCD] == 3 and g.ram[0x4F0] & 0x80:
+            break
+    r, bad, seen, stops = g.ram, {}, {}, {}
+
+    def colours(tile, palette):
+        c = g.chr[0x1000 + 16 * tile:0x1010 + 16 * tile]
+        return {g.pal[4 * palette + v] if v else 0x0F for y in range(8) for x in range(8) for v in [c[y] >> x & 1 | (c[8 + y] >> x & 1) << 1]}
+
+    def at(tx, ty):
+        a = (tx >> 5 & 1) * 0x400
+        return g.nt[a + ty * 32 + (tx & 31)], g.nt[a + 0x3C0 + (ty >> 2) * 8 + ((tx & 31) >> 2)] >> ((ty & 2) << 1 | tx & 2) & 3
+
+    for way in ("right", "left"):
+        still = jump = last = 0
+        for f in range(2400):
+            if waiting(g):
+                r[0x4F0] |= 0x40
+                r[0x647] = 0
+                for k in range(1, 22):
+                    r[0x4F0 + k] &= 0x7F                 # no enemies
+            g.hold(way + "+a" if jump else way)
+            jump = max(0, jump - 1)
+            g.step()
+            x, cam = r[0x583] * 256 + r[0x5AF], r[0x65] * 256 + r[0x64]
+            if r[0xCD] != 3 or x > 1600 and way == "right" or x < 70 and way == "left":
+                break
+            still = still + 1 if x == last and f > 60 else 0      # (at first he may not walk yet)
+            last = x
+            if still == 12:
+                jump = 40
+                tx = (x + 10 if way == "right" else x - 10) // 8
+                t, p = at(tx, 22)                        # the upper half of a stone on the ground
+                stops[tx // 2] = t
+                if t not in ROUND and t not in LEANING:
+                    bad.setdefault("stop", f"Arthur is stopped at {x} by tile {t:02X}, which is not one of the light stones")
+            if f % 6 or cam > 0x7000:
+                continue
+            for ty in range(30):
+                for tx in range(cam // 8 + 1, cam // 8 + 32):
+                    t, p = at(tx, ty)
+                    kind = "stone" if t in ROUND or t in LEANING else "behind" if t in BEHIND else "mountain" if t in MOUNTAIN and ty < 14 else "water" if t in WATER else None
+                    if not kind:
+                        continue
+                    c = colours(t, p)
+                    seen.setdefault(kind, set()).add((tx, ty))
+                    if not (LIGHT in c if kind == "stone" else c <= set(DARK) if kind == "behind" else c <= {0x0F, 0x2D, 0x00} if kind == "mountain" else 0x01 in c):
+                        bad.setdefault(kind, f"going {way}, camera {cam}: {kind}, tile {t:02X} at {8 * tx}, shows " + " ".join("%02X" % v for v in sorted(c)))
+    n = {k: len(v) for k, v in seen.items()}
+    if len(stops) < 8 or any(n.get(k, 0) < m for k, m in (("stone", 40), ("behind", 300), ("mountain", 80), ("water", 12))):
+        bad["few"] = f"only {len(stops)} stops and {n}: this proves nothing"
+    print(f"{'FAIL' if bad else 'ok  '}  graveyard: stopped by {len(stops)} stones; places seen: " + ", ".join(f"{k} {v}" for k, v in sorted(n.items())) + "".join(f"\n      {b}" for b in bad.values()), flush=True)
+    return not bad
+
+
 def intro():
     a, b = Nes(ULT), Nes(ULT)
     a.look = b.look = None
@@ -222,7 +291,12 @@ if __name__ == "__main__":
     ap.add_argument("--sections", default="0,1,2,3,4,5,6,7,8,9,10,11,12,13")
     ap.add_argument("--frames", type=int, default=600)
     ap.add_argument("--figures", help="sections")
+    ap.add_argument("--stones", action="store_true")
     a = ap.parse_args()
+    if a.stones:
+        ok = stones()
+        print("PASSED" if ok else "FAILED")
+        sys.exit(0 if ok else 1)
     if a.figures:
         ok = all([figures(int(s), min(a.frames, 300)) for s in a.figures.split(",")])
         print("PASSED" if ok else "FAILED")

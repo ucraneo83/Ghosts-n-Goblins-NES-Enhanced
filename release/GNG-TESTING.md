@@ -1,6 +1,6 @@
 # Ghosts'n Goblins - Enhanced: testing guide
 
-Build 11, CRC32 59E9F21F, 2026-12-27. File: `Ghosts'n Goblins - Enhanced.nes`.
+Build 12, CRC32 897F7479, 2026-12-27. File: `Ghosts'n Goblins - Enhanced.nes`.
 
 The 1986 NES game at 60 pictures a second instead of 20, with three save files, colours after the arcade game and an easier setting. Levels, enemies, music and Arthur's jump are the original's. How to run it, the buttons and the list of builds are in `GNG-README.txt`.
 
@@ -16,9 +16,10 @@ To see the real ending you have to finish the game twice, as in the original: af
 4. **Files.** Copy one, erase one, start another one. Is the right one still there afterwards?
 5. **Game over.** Lose all lives, then use CONTINUE: same section, 3 lives (EASY: 5), score 0.
 6. **EASY and NORMAL.** Is EASY easy enough, or too easy? Lives count from the next new game, everything else at once.
-7. **Colours.** Look at every stage with COLORS: ARCADE. Does something have a strange colour, or parts of one figure that do not belong together?
-8. **Bosses.** Fight them to the end, both at 60 and at 20 if you like. This is the part our tests cover least.
-9. **Two players.** It should work as in the original. It is not saved.
+7. **Graveyard, new in build 12.** With COLORS: ARCADE the tombstones that stop Arthur are as light as his armour, fence and crosses are dark. Can you tell at once what is in your way? Are there other stages where you cannot?
+8. **Colours.** Look at every stage with COLORS: ARCADE. Does something have a strange colour, or parts of one figure that do not belong together?
+9. **Bosses.** Fight them to the end, both at 60 and at 20 if you like. This is the part our tests cover least.
+10. **Two players.** It should work as in the original. It is not saved.
 
 ## What to write down when something is wrong
 - the stage, the place and what you did just before

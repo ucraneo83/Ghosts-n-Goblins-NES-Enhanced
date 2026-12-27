@@ -47,6 +47,7 @@ job t_duel test/sprites.py duel 3000
 # the arcade look: the same game, and it fits into a frame as well
 for s in intro 0,1,2,3 4,5,6,7 8,9,10,8:32 11,12,13; do job t_look_$s test/look.py --sections $s; done
 for s in 0,1,2,3 4,5,6 7,8,9,10 11,12,13; do job t_look_figures_$s test/look.py --figures $s; done
+job t_look_stones test/look.py --stones
 job t_look_load test/load.py --arcade --frames 900 --sections 0,1,3,7,9,12
 job t_look_load2 test/load.py --arcade --frames 900 --seeds 2,3 --sections 0:18,6:0,8:32,10:22,12:7,13:0
 job t_nmi test/sprites.py nmi 150

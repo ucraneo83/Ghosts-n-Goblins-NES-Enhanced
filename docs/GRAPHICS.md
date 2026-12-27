@@ -21,7 +21,7 @@ One table of 32 colours for each section: the background and, new, the sprites.
 
 | | NES | Arcade look |
 |---|---|---|
-| Graveyard | bright grass, olive earth, light stones | olive grass, brown earth, grey stones and mountains as dark as in the arcade |
+| Graveyard | bright grass, olive earth, light stones | olive grass, brown earth; tombstones that stop Arthur in the colour of his armour, fence, crosses and mountains dark |
 | Forest | olive trunks, light treetops | brown trunks, dark treetops with light leaves |
 | Water | blue | light blue waves on dark blue |
 | Ice palace | pale violet | blue towers with dark edges and a light middle, white snow |
@@ -49,6 +49,11 @@ one of them is among the objects and takes the lines with violet only then.
 
 - **Fire and water move.** The game sends its colours every 12 frames anyway; two of them change in a rhythm of four steps. In the ice
   palace the water stands still, because parts of the towers use the same colours.
+- **Obstacles are light, background is dark** (graveyard, build 12). On the NES the tombstones that stop Arthur have the grey of the fence and the
+  crosses. The arcade game draws them light (`999999`) and everything behind them dark (`666666` and less); builds 7 to 11 had measured the
+  small stones of the background and made all of them dark. Both kinds of stone needed a light colour in their palette, so mountains, fence and crosses do without it.
+  One palette has to serve the mountains (two greys) and the water (blue) as well: `look_colours` changes between two lines
+  where neither of them is on the screen (camera at `$0550`; the last mountain has gone at `$0540`, the water comes at `$0580`).
 - **Colours that the NES does not have** are mixed finely out of two, one dot in two or one in four, as long as both are about equally
   bright: tan rock (orange brown and grey), mauve floors (red violet and grey), earth, treetops, teal rock.
 
@@ -76,6 +81,7 @@ To make room, the lists of the sprite engine are now woven into each other: it r
 | Writes to the picture memory while the picture is drawn | none |
 | From the title over the intro into the game, and in all sections: every palette on the screen comes from the tables of the arcade look | yes; build 6 fails here, in the intro |
 | Every kind of enemy in the lists of all sections: each recoloured tile is drawn with the palette it was made for | yes; builds 7 and 8 fail here, at Satan |
+| The graveyard walked through and back: every stone that stops Arthur is light, everything he walks past is dark; mountains and water always have their colours | yes; build 11 fails here |
 | COLORS changed in the middle of play | the picture follows within half a second |
 | One page of sprites against the original engine, with Arthur first | same sprites, same places |
 

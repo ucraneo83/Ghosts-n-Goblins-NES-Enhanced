@@ -2,6 +2,12 @@
 
 The ROM is always called `Ghosts'n Goblins - Enhanced.nes`.
 
+## Build 12, 2026-12-27, CRC32 897F7479
+Only the arcade look; the program is that of build 11 except for the choice of one palette.
+- Graveyard: the tombstones that stop Arthur have the colour of his armour now, and fence and crosses behind them are dark (asked for by the user
+  after playing: obstacle and background had the same grey). The arcade game does the same: light stones in front, dark ones behind.
+- For the light colour the small castle on the mountain gave up its blue; it is grey with light windows.
+
 ## Build 11, 2026-12-27, CRC32 59E9F21F
 - New option DIFFICULTY: NORMAL, exactly the original, or EASY: 5 lives, twice as long without harm after a hit, the clock at half speed,
   armour back at every checkpoint. NORMAL is preset. Files and options of older builds stay valid.

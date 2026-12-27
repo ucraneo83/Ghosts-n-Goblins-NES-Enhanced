@@ -19,6 +19,16 @@ look_colours:
         clc
         adc look_first,y
         sta $27
+        tya
+        bne @here
+        lda $64                 ; the graveyard, $64 $65 = camera: from the last mountain on, the colours with blue for the water.
+        cmp #<NO_MOUNTAIN       ; Before the start the camera is at $FEC0: that is not behind it either
+        lda $65
+        sbc #>NO_MOUNTAIN
+        bmi @here
+        lda #(look_water - look_table) / 32
+        sta $27
+@here:
         lda look_dragon,y       ; the dragon or Satan is there? Then the lines with their violet
         beq @line
         ldx #21
@@ -49,6 +59,9 @@ look_colours:
         adc #>look_table
         sta $27
         jmp LEEBF
+
+; The last mountain ends at $0540, the water begins at $0680 and comes into sight at $0580
+NO_MOUNTAIN = $0550
 
 ; The title and the file screen
 title_colours:
@@ -131,7 +144,7 @@ look_dragon: .byte 0, 0, 0, 0, 0, 0, 0,  0,  1,  1,  4,  1,  1,  0
 title_arcade:                   ; the logo: white and red with a blue shadow, in a red frame. The ending uses these colours too: violet for the princess's hair
         colours $002C00, $161130, $002800, $002500, $162004, $32162D, $173716, $16102A
 look_table:
-        colours $08170A, $0A1928, $012D00, $002D0A, FIGURES     ; 0  graveyard
+        colours $08170A, $0A1928, $2D0032, $322D0A, FIGURES     ; 0  graveyard: the stones that stop Arthur have the colour of his armour
         colours $08170A, $0A1929, $021C21, $071727, VIOLET      ; 1  forest, water
         colours $08170A, $0A1929, $02111C, $071727, VIOLET
         colours $08170A, $0A1929, $021C21, $071727, VIOLET
@@ -159,6 +172,8 @@ look_table:
         colours $150010, $2D0010, $170010, $150010, DRAGON      ; 25 the same with Satan or the dragon
 look_hall:
         colours $001006, $002D10, $001019, $001006, DEVIL       ; 26 throne hall
+look_water:
+        colours $08170A, $0A1928, $010032, $322D0A, FIGURES     ; 27 end of the graveyard, water
 look_end:
 
 .segment "NEW12"

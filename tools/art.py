@@ -109,6 +109,12 @@ def surfaces(base, tiles, **new):
 
 
 T = range
+# stage 1, graveyard: the stones that stop Arthur are light, as in the arcade; for that the third and fourth palette have a light colour
+# now. All that is only background gives it up: mountains (dark grey and grey as before, the castle grey with light windows), fence and
+# crosses (dark grey)
+surfaces(0x8000, T(0x04, 0x26), c1=2, c2=1, c3=2)
+pattern(6, 0x8000, [0x21], lambda t, v, x, y: 3 if (x, y) in ((0, 2), (0, 4)) else v)
+surfaces(0x8000, [*T(0x26, 0x2E), *T(0xC0, 0xC4), 0xF0, 0xF1], c1=2)
 # stage 1: treetops mostly dark with light leaves, earth
 surfaces(0x8000, [0x60, 0x61, *T(0x7C, 0x80)], c2=("h", 3, 1), c3=2)
 surfaces(0x8000, T(0xB1, 0xB5), c2=("q", 2, 1))
