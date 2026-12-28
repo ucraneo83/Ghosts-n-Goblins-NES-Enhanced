@@ -23,7 +23,6 @@ SAVE_OFF = $80                  ; save_flags: no autosave
 SPEED_20 = $40                  ;             begin with the original 20 ticks
 NES_LOOK = $20                  ;             the original colours and tiles
 KEPT     = SAVE_OFF|SPEED_20|NES_LOOK|EASY
-SAVED    = $0E                  ;             countdown after a save: the frame of the weapon blinks
 LOAD_DUE = $01                  ;             the score of the file comes when the game begins
 
 stamp    = task_x               ; 2  serial number of the last save (task 0 does not exist, so its bytes are free)
@@ -302,12 +301,7 @@ save_file:
 @first: jsr emit
         cpy #12
         bne @fresh
-@end:   lda sv_kind             ; (not after a game over: it would only be seen in the next game)
-        bne @done
-        lda save_flags
-        ora #SAVED
-        sta save_flags
-@done:  jmp end_copy
+@end:   jmp end_copy
 
 fresh:  .byte 3, 0,0,0,0,0,0, 0,0,5,0
 back_to: .byte 0, 1, 1, 3, 4, 4, 4, 7, 8, 9, 10, 11, 12, 13

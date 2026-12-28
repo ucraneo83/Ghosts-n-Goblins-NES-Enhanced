@@ -72,11 +72,14 @@ def main(rom, out, rev=None):
         # 255 sends the frame to the careful path at every position
         info.append((recs.setdefault(bytes(s), len(recs)), len(s), mx if real else 255, my, 4 * real, upto))
     pals, pinfo = {}, []
-    for a in range(NPAL + 9):                    # the original has $21 of them; $FF ends the list of objects
-        # ours, for the arcade look: $21 all in the first palette, $22 to $29 = $10 to $17, the final devil, with his body in the third
-        q = w(PALETTES + 2 * (a if a < NPAL else 0 if a == NPAL else a - 0x12))
+    for a in range(NPAL + 10):                    # the original has $21 of them; $FF ends the list of objects
+        # ours, for the arcade look: $21 all in the first palette, $22 to $29 = $10 to $17, the final devil, with his body in the third;
+        # $2A all in the fourth, what is violet
+        q = w(PALETTES + 2 * (a if a < NPAL else 0 if a in (NPAL, NPAL + 9) else a - 0x12))
         l = tuple(r(q + i) for i in range(most)) if a != NPAL else (0,) * most
-        if a > NPAL:
+        if a == NPAL + 9:
+            l = (3,) * most
+        elif a > NPAL:
             l = tuple(x + 1 if x & 3 == 1 else x for x in l)
         l = l[::-1] if rev else l
         pinfo.append(pals.setdefault(l, len(pals)))

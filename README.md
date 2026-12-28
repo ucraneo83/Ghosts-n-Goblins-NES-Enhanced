@@ -4,7 +4,7 @@ A native NES enhancement of Ghosts'n Goblins (USA), in development. Aim: 60 upda
 NTSC console at the original game speed, less flicker, graphics closer to the arcade,
 save slots with autosave, and a Classic mode.
 
-**State: build 13. Arthur, the camera and the picture run at 60 instead of 20 a second, at the original speed;
+**State: build 14. Arthur, the camera and the picture run at 60 instead of 20 a second, at the original speed;
 half-built sprites are gone; three save files with autosave; colours after the arcade game (the original ones are an option); an easier setting.** See `ROADMAP.md`, `CHANGELOG.md` and `docs/`.
 
 **Tested** in Mesen and in the project's own NES core. **Not tested yet:** a real console or flash cartridge, other

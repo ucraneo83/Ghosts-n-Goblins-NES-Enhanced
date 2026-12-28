@@ -33,7 +33,7 @@ One table of 32 colours for each section: the background and, new, the sprites.
 | Throne hall | magenta, white blocks | dark red, grey blocks and pillars |
 | Arthur | white, black lines, pink skin | steel, dark grey shading, brown beard, tan skin; also in the intro and the ending |
 | Zombies | red clothes, blue hair | blue clothes, red hair |
-| Flying knights | pale, red cross | violet armour, light on its upper edges, white shield with a violet cross |
+| Flying knights | pale, red cross | blue armour, light on its upper edges, white shield with a blue cross (violet in the arcade, see below) |
 | Small devils (town) | white and blue | violet, light from above, red wings |
 | Dragon | blue | dark violet |
 | Demon of the intro, Satan in the castle | white cape | dark violet cape, white horns and claws |
@@ -44,8 +44,11 @@ Checked and left as they are, because the arcade has the same: the giants (light
 skulls. Crows are blue in the graveyard and red in the town there; on the NES they appear only in the town, and are red. The skin-coloured
 giants of the arcade's town do not exist on the NES. Shading was tried on the giants and left out: at this size it looks restless.
 
-**Violet comes with the dragon and with Satan.** They share their palette with the lance, the bats and the imps, which are blue. `look_colours` looks whether
-one of them is among the objects and takes the lines with violet only then.
+**Violet has the fourth palette, blue the first.** Weapons, fire, bats and imps are blue and must stay so while Arthur walks: the first three palettes of the
+figures are the same in all sections but the throne hall. In builds 7 to 13 the violet figures shared the first one, and everything blue changed with them.
+Small devils, dragon and Satan are now drawn with the fourth palette, which nothing else needs in their sections; the sprite engine chooses it by the
+picture of the figure (`violet_of` in `src/engine.s`). In the forest it is needed for the green of the plants, so the flying knights are blue. In the throne hall
+the final devil and the princess need violet in the first palette, and the weapon is violet there.
 
 - **Fire and water move.** The game sends its colours every 12 frames anyway; two of them change in a rhythm of four steps. In the ice
   palace the water stands still, because parts of the towers use the same colours.
@@ -79,8 +82,10 @@ To make room, the lists of the sprite engine are now woven into each other: it r
   that they take turns. Arthur was in the middle and vanished in every other frame when it got crowded. Now he
   has the first place in both orders; only the others take turns. He is also always in front.
 - With 20 ticks (the original) the order is the original one.
-- Arcade look: the weapon is in a frame and the spare lives are shown at the left, as in the arcade. Six sprites, left out when
-  there is no room. The frame blinks for about a second when the game saves.
+- Arcade look: the weapon is in a frame and the spare lives are shown at the left, as in the arcade. Seven sprites, left out when
+  there is no room. So that they do not flicker they wait until there has been room in every picture for half a second. In the fights with the
+  dragon they are hidden all the time. The weapon is moved to the middle of the frame while it is drawn, its place in the memory stays.
+  It no longer blinks when the game saves (build 14, the user's wish).
 
 ## Proof
 | Test | Result |
@@ -92,6 +97,8 @@ To make room, the lists of the sprite engine are now woven into each other: it r
 | The graveyard walked through and back: every stone that stops Arthur is light, everything he walks past is dark; mountains and water always have their colours | yes; build 11 fails here |
 | The title of the untouched original beside ours, with and without CONTINUE | equal in every dot, except for the word |
 | Ours with and without the data of the word: demo, two players, the file screen, all stages with both endings | same memory and same picture in every frame, except for the word on the title |
+| The first palette of the figures, in every frame of all sections but the throne hall | the same; build 13 fails here, in the forest |
+| All six weapons: distance from the middle of the frame; the frame in the fights with the dragon and Satan | at most 1 dot, inside of the frame; no flicker; build 13 fails here |
 | COLORS changed in the middle of play | the picture follows within half a second |
 | One page of sprites against the original engine, with Arthur first | same sprites, same places |
 

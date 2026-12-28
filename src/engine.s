@@ -55,6 +55,46 @@ MAX_OBJECTS = 20                ; as in the original
 skip:
 .endmacro
 
+; The weapon at the bottom of the screen: in the arcade look, in its frame, it is moved to the middle of it while it is drawn. The
+; memory of the game is the same afterwards.
+.macro move_weapon back
+        .local try, next, done
+        lda obj_flags+24
+        bpl done
+        lda save_flags
+        and #$20
+        bne done
+        lda phase
+        cmp #3
+        beq done
+        ldy #3
+        lda obj_frame+24
+try:    cmp weapon_frame,y
+        bne next
+        lda obj_draw_x+24
+.if back
+        sec
+        sbc weapon_dx,y
+.else
+        clc
+        adc weapon_dx,y
+.endif
+        sta obj_draw_x+24
+        lda obj_draw_y+24
+.if back
+        sec
+        sbc weapon_dy,y
+.else
+        clc
+        adc weapon_dy,y
+.endif
+        sta obj_draw_y+24
+        jmp done
+next:   dey
+        bpl try
+done:
+.endmacro
+
 .if REV
 draw_backwards:
         jsr parts_view
@@ -81,6 +121,7 @@ begin:  sta spr_oam
 .endif
         lda #MAX_OBJECTS
         sta spr_left
+        move_weapon 0
         ; On a line with more than 8 sprites only the first ones are seen, and of two that overlap the first is in front. The
         ; original swapped objects 0 and 3 while it drew, so Arthur came fourth, and in the backward page
         ; somewhere behind: he flickered. At 60 he comes first in both pages, and only the others take turns.
@@ -115,9 +156,10 @@ fwd_rest:
         .endrepeat
 
 finish:
-        ; The arcade look has the weapon in a frame (one corner, four times) and the spare lives at the left: a head
-        ; and a number. At 60 only, and if there is room.
-EXTRA = 6*4
+        move_weapon 1
+        ; The arcade look has the weapon in a frame (one corner, four times) and the spare lives at the left: Arthur's
+        ; head (face and helmet) and a number. At 60 only, and if there is room.
+EXTRA = 7*4
 .macro corner n, yy, xx, flip
         .local base
         base = $0200+$0100*REV
@@ -139,43 +181,53 @@ frame_wanted:
         lda save_flags
         and #$20
         bne frame_none
-        lda save_flags          ; brown; after a save it blinks red and white
-        and #$02
-        lsr a
-        ora #2
+        lda #2                  ; brown
         sta spr_bits
 .if REV
-        ldx spr_oam+1           ; four places below spr_oam, and above Arthur's
-        cpx #3
-        beq frame_below
-        ldx #$100-EXTRA
-        lda #3
-        sta spr_oam+1
-        bne frame_corners
-frame_below:
-        lda spr_oam
+        lda spr_oam+1
+        cmp #3
+        bne frame_crowded
+        lda spr_oam             ; the places below spr_oam, and above Arthur's
         sec
         sbc #EXTRA
-        bcc frame_none
+        bcc frame_crowded
         cmp spr_low
-        bcc frame_none
+        bcc frame_crowded
         tax
-frame_corners:
-        stx spr_oam
 .else
         lda phase
         cmp #3
         beq frame_none
         lda spr_oam+1
         cmp #2
-        bne frame_none
+        bne frame_crowded
         ldx spr_oam
         cpx #$100-EXTRA+1
-        bcs frame_none
+        bcs frame_crowded
         txa
         adc #EXTRA              ; (carry is clear)
-        bcs frame_none         ; exactly full: leave it out, the page must not end at 256
-        sta spr_oam
+        bcs frame_crowded       ; exactly full: leave it out, the page must not end at 256
+        tay
+.endif
+        ; Room in this page, but in the other one? The frame may not come and go with every picture: it waits until there has been
+        ; room in all pages for half a second, counted in the bits 0 to 6 of spr_hud. One page without room, and it is hidden.
+STEADY = 30
+        lda spr_hud
+        and #$7F
+        cmp #STEADY
+        bcs frame_corners
+        inc spr_hud
+        jmp frame_done
+frame_crowded:
+        lda spr_hud
+        and #$80
+        sta spr_hud
+        jmp frame_done
+frame_corners:
+.if REV
+        stx spr_oam
+.else
+        sty spr_oam
 .endif
         corner 0, 201, 113, $00
         corner 1, 201, 135, $40
@@ -183,14 +235,22 @@ frame_corners:
         corner 3, 214, 135, $C0
 LIVES_Y = 214
         lda #LIVES_Y
-        sta $0200+$0100*REV+16,x
         sta $0200+$0100*REV+20,x
-        lda #$36                ; Arthur's head
+        lda #LIVES_Y+1
+        sta $0200+$0100*REV+16,x
+        lda #LIVES_Y-3
+        sta $0200+$0100*REV+24,x
+        lda #$10                ; his face
         sta $0200+$0100*REV+17,x
         lda #2
         sta $0200+$0100*REV+18,x
+        lda #$11                ; his helmet
+        sta $0200+$0100*REV+25,x
+        lda #1
+        sta $0200+$0100*REV+26,x
         lda #20
         sta $0200+$0100*REV+19,x
+        sta $0200+$0100*REV+27,x
         lda #30
         sta $0200+$0100*REV+23,x
         ldy $BA                 ; the player
@@ -448,9 +508,23 @@ draw_object:
 @left:  bcc @what
         rts
 @what:  ldy obj_attr,x
+        beq @first
+        cpy #$21
+        beq @first
         cpy #$FF                ; ends the list, as in the original
         bne @go
         jmp quit
+@first: ldy obj_frame,x
+        cpy #$91
+        bcc @blue
+        lda violet_of-$91,y
+        beq @blue
+        lda save_flags
+        and #$20
+        bne @blue
+        ldy #$2A
+        bne @go
+@blue:  ldy obj_attr,x
 @go:
         lda pal_lo,y
         sta spr_pal
@@ -542,8 +616,10 @@ to_careful:
         jmp hud                 ; frame $FF
 careful_rom:
         lda #0
-careful_as:
-        sta spr_hud
+careful_as:                     ; bit 7 of A -> bit 7 of spr_hud; the others count (see finish)
+        asl spr_hud
+        asl a
+        ror spr_hud
 .if REV
         lda spr_end             ; the first sprite of the object is the last of the stream
         bne @some
@@ -818,3 +894,14 @@ copy_hi:
 .else
 .include "sprites.inc"
 .endif
+
+weapon_frame: .byte $40, $4F, $36, $48      ; the others lie in the middle
+weapon_dx:    .byte <-4,  0,  <-1, 0
+weapon_dy:    .byte 0,   <-5, <-4, <-2
+
+; What is violet in the arcade look: small devils, dragon, Satan. By their pictures, from $91 on: 1 = the fourth palette (list $2A)
+; instead of the first (lists 0 and $21), which has the blue of the weapons and of the fire
+violet_of:
+        .repeat $100-$91, i
+        .byte (i+$91 = $91) || (i+$91 = $92) || (i+$91 = $93) || (i+$91 = $94) || (i+$91 = $A3) || (i+$91 = $A4) || (i+$91 = $97) || (i+$91 = $99) || (i+$91 = $A7) || (i+$91 >= $D6 && i+$91 <= $D9) || (i+$91 >= $E6 && i+$91 <= $E9)
+        .endrepeat

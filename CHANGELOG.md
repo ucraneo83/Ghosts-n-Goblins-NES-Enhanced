@@ -2,6 +2,17 @@
 
 The ROM is always called `Ghosts'n Goblins - Enhanced.nes`.
 
+## Build 14, 2026-12-27, CRC32 78D2A3A1
+Only the arcade look, after play notes; the game itself is that of build 13.
+- Corrected: weapon, fire and bats turned violet when Arthur walked from the graveyard into the forest, in the town, and whenever the dragon or Satan
+  appeared. They shared a palette with the violet figures. Small devils, dragon and Satan have the fourth palette now, and the first one stays the same
+  in the whole game except for the throne hall. The flying knights of the forest are blue instead of violet: their place in the fourth palette
+  is taken by the green plants.
+- Corrected: the lance lay 4 dots right of the middle of its frame and stuck out, the cross 5 dots too low; two others were slightly off.
+- Corrected: in the fights with the dragon and Satan the frame flickered, because only every second picture had room for it. Now it is hidden there.
+- The frame no longer blinks when the game saves (the user's wish).
+- The head beside the spare lives has its helmet; before only a bit of brown was to be seen, and nothing at all on brown earth.
+
 ## Build 13, 2026-12-27, CRC32 9FE980A2
 Only the title; the program is that of build 12, no instruction has changed.
 - Title: ENHANCED stands in the lower line of the frame around the logo, white to red with a blue shadow like the logo itself (asked for by the

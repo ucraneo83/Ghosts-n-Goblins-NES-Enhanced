@@ -52,5 +52,5 @@ Four bytes of RAM (`stamp`, `cur_slot`, `save_flags`), proven free by `test/memo
 
 ## Not there yet
 - Play time in the file. The difficulty is an option for all files (`docs/DIFFICULTY.md`).
-- The sign on the screen when the game saves (the frame of the weapon blinks) exists only in the arcade look at 60.
+- Nothing on the screen says that the game saves. Up to build 13 the frame of the weapon blinked; it was taken for a fault and is gone.
 - Not tested on a console or flash cartridge. In Mesen the file survives a new start (`test/mesen_save.py`).

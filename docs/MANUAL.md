@@ -37,8 +37,8 @@ Levels and enemies are the same. But:
 You can change it at any time in the options. Lives count from the next new game, everything else at once.
 
 ## Saving
-The game saves by itself when you reach a new section (about the middle and the end of a stage) and when a stage is finished. With the
-arcade colours the frame around the weapon blinks for a second. You go on at the beginning of that section, with the
+The game saves by itself when you reach a new section (about the middle and the end of a stage) and when a stage is finished. There
+is no sign of it on the screen. You go on at the beginning of that section, with the
 weapon, lives and score you had there.
 
 After a **game over** the file holds the same section with 3 lives (EASY: 5) and a score of 0, as the CONTINUE of the original gives.

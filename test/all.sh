@@ -48,6 +48,7 @@ job t_duel test/sprites.py duel 3000
 for s in intro 0,1,2,3 4,5,6,7 8,9,10,8:32 11,12,13; do job t_look_$s test/look.py --sections $s; done
 for s in 0,1,2,3 4,5,6 7,8,9,10 11,12,13; do job t_look_figures_$s test/look.py --figures $s; done
 job t_look_stones test/look.py --stones
+job t_look_weapon test/look.py --weapon
 for s in "picture files" demo:nes demo:arcade two:nes two:arcade cross:nes cross:arcade lance; do      # ENHANCED on the title
   job t_title_$(echo ${s%% *} | tr : _) test/title.py $s
 done

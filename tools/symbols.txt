@@ -11,7 +11,7 @@ ram 13 task_wait_hi  ; [own]
 ram 31 ppuq_len      ; [own] bytes waiting in ppu_queue
 ram 38 ppuctrl_copy  ; [own]
 ram 39 ppumask_copy  ; [own]
-ram 30 spr_hud       ; [ours] bit 7: the careful path draws the score (the original engine used this byte too)
+ram 30 spr_hud       ; [ours] bit 7: the careful path draws the score; 0 to 6: pictures in a row with room for the frame of the weapon (the original engine used this byte too)
 ram 32 tick_len      ; [ours] frames of this tick
 ram 33 shown_x       ; [ours] scroll position on the screen
 ram 36 shown_y       ; [ours]

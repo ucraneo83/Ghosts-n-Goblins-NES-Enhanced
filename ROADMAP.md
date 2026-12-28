@@ -61,7 +61,7 @@ be reached; where one cannot, the measurements that show it go into `docs/`.
       used when the newer one is damaged
 - [x] Menu to switch autosave off
 - [x] Tests: power cut at every write of a save, damaged files, first start with random RAM (`test/save.py`)
-- [x] A sign on the screen when the game saves (arcade look: the frame of the weapon blinks)
+- A sign on the screen when the game saves (the frame of the weapon blinked) was in builds 6 to 13 and removed at the user's wish (build 14)
 - [ ] Checked on a real console or flash cartridge
 
 ## Phase 7: sound

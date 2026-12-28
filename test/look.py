@@ -4,6 +4,7 @@
     python3 test/look.py [--sections 0,3,intro] [--frames N]
     python3 test/look.py --figures 0,1,2
     python3 test/look.py --stones
+    python3 test/look.py --weapon
 
 The same ROM runs twice with the same buttons, once with COLOURS: NES and once with COLOURS: ARCADE. In every frame the
 state of the game, the background map and the places of all sprites must be equal; only colours and the
@@ -12,6 +13,8 @@ tiles that tools/art.py changed may differ. Then the option is changed in the mi
 colour that the arcade look shows must come from its own tables: a scene that was forgotten shows up here.
 --stones walks through the graveyard and back: every stone that stops Arthur is light, all that he walks past is dark, and
 the mountains and the water have their colours whenever they are on the screen.
+--weapon: every weapon lies in the middle of its frame, and the frame does not flicker.
+The first palette of the figures (weapons, fire, bats ..) must be the same in all sections but the throne hall, and all the time.
 """
 import argparse
 import os
@@ -35,13 +38,14 @@ def own():
     """all palettes of the arcade look, three colours each"""
     r = {(0x0F,) * 3, (0,) * 3}
     at = labels()
-    for name, n in (("look_table", at["look_end"] - at["look_table"]), ("title_arcade", 32), ("map_arcade", 16), ("ready_arcade", 16)):
+    for name, n in (("look_table", at["look_end"] - at["look_table"]), ("title_arcade", 32), ("map_arcade", 16), ("look_demon", 16), ("ready_arcade", 16)):
         a = 11 * 0x4000 + at[name] - 0x8000
         r |= {tuple(rom[a + i + 1:a + i + 4]) for i in range(0, n, 4)}
     return r
 
 
 OWN = own()
+BLUE = (0x16, 0x20, 0x11)                         # weapons, fire, bats, zombies
 
 
 def foreign(g):
@@ -53,8 +57,8 @@ def foreign(g):
 def changed():
     """the changed tiles of figures: {tile: the palette it was made for}"""
     r = {}
-    for bank, base, tiles, palette in ((5, 0x7900, range(0xA0, 0x100), 0), (5, 0x8200, range(0x70, 0x100), 0), (5, 0x8B00, range(0x70, 0x100), 0),
-                                       (5, 0xAF00, range(0xC0, 0xFB), 2), (0, 0x9F00, range(0xCF, 0xFF), 0)):
+    for bank, base, tiles, palette in ((5, 0x7900, range(0xA0, 0x100), 0), (5, 0x8200, range(0x70, 0x100), 3), (5, 0x8B00, range(0x70, 0x100), 3),
+                                       (5, 0xAF00, range(0xC0, 0xFB), 2), (0, 0x9F00, range(0xCF, 0xFF), 3)):
         for t in tiles:
             i = base - 0x8000 + 16 * t
             a, b = rom[bank * 0x4000 + i:][:16], rom[(bank + 8 if bank else 12) * 0x4000 + i:][:16]
@@ -129,6 +133,8 @@ def figures(sec, frames):
                         if a & 3 != made[c]:
                             types = " ".join(sorted({"%02X" % g.ram[0x631 + k] for k in range(1, 22) if g.ram[0x4F0 + k] & 0x80}))
                             bad.setdefault((t, a & 3), f"kind {kind:02X}, frame {f}: tile {t:02X} with palette {(a & 3) + 1} instead of {made[c] + 1}; figures there: {types}")
+            if f > 45 and sec != 13 and tuple(g.pal[17:20]) != BLUE:
+                bad.setdefault("blue", f"kind {kind:02X}: the first palette, with the weapon, is " + bytes(g.pal[17:20]).hex(" "))
             if f > 45 and foreign(g):
                 bad.setdefault("colours", f"kind {kind:02X}: " + ", ".join(foreign(g)))
     if len(met) < LIVE.get(sec, 0):
@@ -232,9 +238,82 @@ def intro():
 
 
 def places(page):
-    b = bytes(page)
-    return [(b[i], b[i + 1], b[i + 3]) for i in range(0, 256, 4) if b[i] < 0xEF and b[i + 1] != 0x6F and not (b[i] == 214 and b[i + 3] in (20, 30))]
-    # ($6F: the frame of the weapon; the others: the lives. Only the arcade look has them)
+    """what the page shows and where. Left out is what only the arcade look has: the frame of the weapon ($6F) and the lives (head and
+    number at the left). The weapon itself is moved there, so only its tiles count (its place: --weapon)"""
+    b, r = bytes(page), []
+    for i in range(0, 256, 4):
+        y, t, x = b[i], b[i + 1], b[i + 3]
+        if y < 0xEF and t != 0x6F and not (211 <= y <= 215 and x in (20, 30)):
+            r.append((t,) if 196 <= y <= 222 and 100 <= x <= 146 else (y, t, x))
+    return r
+
+
+def weapon():
+    """every weapon lies in the middle of its frame and inside of it; the frame does not flicker, not even in the most crowded fights"""
+    bad, seen = [], []
+    first = ready(0)[1]
+    first.look = None
+    first.ram[FLAG] &= ~0x20
+    reload(first)
+    for w in (0x40, 0x42, 0x44, 0x48, 0x36, 0x4F):               # (the list at 2:$89C3)
+        g = first.clone()
+        g.look = None
+        for _ in range(60):
+            g.ram[0xC5] = g.ram[0x53A] = w
+            g.ram[0x4F0] |= 0x40
+            g.step()
+        g.ram[FLAG] |= 0x0E                                      # (with this the frame blinked after a save, up to build 13)
+        for _ in range(8):
+            g.ram[0x4F0] |= 0x40
+            g.step()
+            if any(g.oam[i + 1] == 0x6F and g.oam[i] < 0xEF and g.oam[i + 2] & 3 != 2 for i in range(0, 256, 4)):
+                bad.append(f"weapon {w:02X}: the frame changes its colour")
+                break
+        dots = {0: set(), 1: set()}
+        for i in range(0, 256, 4):
+            y, t, at, x = g.oam[i:i + 4]
+            if y >= 0xEF or not 100 <= x <= 146 or not 190 <= y <= 224:
+                continue
+            c = g.chr[16 * t:16 * t + 16]
+            dots[t == 0x6F] |= {(x + (7 - k if at & 0x40 else k), y + (7 - j if at & 0x80 else j)) for j in range(8) for k in range(8) if (c[j] | c[8 + j]) >> 7 - k & 1}
+        box = [[f(p[k] for p in dots[n]) for k in (0, 1) for f in (min, max)] if dots[n] else None for n in (0, 1)]
+        if None in box:
+            bad.append(f"weapon {w:02X}: {'the frame' if box[0] else 'the weapon'} is not there")
+            continue
+        (l, r, o, u), (L_, R_, O, U) = box
+        off = (l + r - L_ - R_) / 2, (o + u - O - U) / 2
+        seen.append(f"{w:02X} {off[0]:+.1f} {off[1]:+.1f}")
+        if max(map(abs, off)) > 1 or l < L_ + 2 or r > R_ - 2 or o < O + 2 or u > U - 2:
+            bad.append(f"weapon {w:02X}: {off[0]:+.1f} and {off[1]:+.1f} dots off the middle, from {l} to {r} in a frame from {L_} to {R_}, lines {o} to {u} in {O} to {U}")
+        if g.ram[0x56C] != 0x80 or g.ram[0x521] != 0xD4:
+            bad.append(f"weapon {w:02X}: its place in the game's memory has changed")
+    changes = []
+    for sec, most in (("8:32", 4), ("12", 16), ("0", 4)):         # the dragon, Satan, the graveyard
+        g = ready(sec if ":" in sec else int(sec))[1]
+        g.look = None
+        g.ram[FLAG] &= ~0x20
+        rnd, left, was, n = random.Random(3), 0, None, 0
+        for f in range(700):
+            if left == 0:
+                left, d = rnd.randint(6, 40), rnd.choice(("right", "right", "right+a", "right+b", "b", "left", "up"))
+            left -= 1
+            if waiting(g):
+                g.ram[0x4F0] |= 0x40
+                g.ram[0x647] = 0
+            g.hold("+".join(x for x in d.split("+") if x != "b" or f % 6 < 4))
+            g.step()
+            if g.ram[0xCD] != 3:
+                break
+            now = sum(g.oam[i + 1] == 0x6F and g.oam[i] < 0xEF for i in range(0, 256, 4))
+            if now not in (0, 4):
+                bad.append(f"section {sec}, frame {f}: {now} corners")
+            n += was is not None and now != was
+            was = now
+        changes.append(f"{sec}: {n}")
+        if n > most:
+            bad.append(f"section {sec}: the frame appears or vanishes {n} times in {f + 1} frames")
+    print(f"{'FAIL' if bad else 'ok  '}  weapon and frame: off the middle " + ", ".join(seen) + "; the frame appears or vanishes, section " + ", ".join(changes) + "".join(f"\n      {b}" for b in bad), flush=True)
+    return not bad
 
 
 def section(sec, frames):
@@ -268,6 +347,9 @@ def section(sec, frames):
         if f > 30 and foreign(b):
             bad = f"frame {f}: colours that are not from the arcade look: " + ", ".join(foreign(b))
             break
+        if f > 30 and b.ram[0xC2] != 13 and tuple(b.pal[17:20]) != BLUE:
+            bad = f"frame {f}: the first palette of the figures, with the weapon, is " + bytes(b.pal[17:20]).hex(" ")
+            break
         if a.ram[0xCD] != 3:
             break
     if not bad and b.badvram[0] != late:
@@ -292,9 +374,10 @@ if __name__ == "__main__":
     ap.add_argument("--frames", type=int, default=600)
     ap.add_argument("--figures", help="sections")
     ap.add_argument("--stones", action="store_true")
+    ap.add_argument("--weapon", action="store_true")
     a = ap.parse_args()
-    if a.stones:
-        ok = stones()
+    if a.stones or a.weapon:
+        ok = stones() if a.stones else weapon()
         print("PASSED" if ok else "FAILED")
         sys.exit(0 if ok else 1)
     if a.figures:
