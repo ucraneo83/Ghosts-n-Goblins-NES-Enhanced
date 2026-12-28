@@ -1,6 +1,6 @@
 # Roadmap
 
-Ghosts 'n Goblins NES Ultimate: a native NES enhancement of Ghosts'n Goblins (USA), aiming at
+Ghosts 'n Goblins NES Enhanced: a native NES enhancement of Ghosts'n Goblins (USA), aiming at
 stable 60 updates per second on a stock NTSC console, at the original game speed.
 
 A box is ticked only when the item is built **and** tested. Nothing here is a promise that a goal can

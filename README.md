@@ -1,4 +1,4 @@
-# Ghosts 'n Goblins NES Ultimate
+# Ghosts 'n Goblins NES Enhanced
 
 A native NES enhancement of Ghosts'n Goblins (USA), in development. Aim: 60 updates per second on a stock
 NTSC console at the original game speed, less flicker, graphics closer to the arcade,

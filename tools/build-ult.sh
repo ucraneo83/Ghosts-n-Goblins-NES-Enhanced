@@ -13,7 +13,7 @@ python3 -I tools/vector.py "$ROM" $W
 python3 -I tools/sprites.py "$ROM" $W/sprites_rev.inc --reversed > /dev/null
 python3 -I tools/ribbon.py "$ROM" $W
 python3 -I tools/art.py "$ROM" $W
-ca65 -g -I src -I $W src/ultimate.s -o $W/gng-ult.o
+ca65 -g -I src -I $W src/enhanced.s -o $W/gng-ult.o
 ca65 -g -I src -I $W -D REV=0 src/engine.s -o $W/engine.o
 ca65 -g -I src -I $W -D REV=1 src/engine.s -o $W/engine_rev.o
 ca65 -g -I src -I $W --bin-include-dir $W src/save.s -o $W/save.o

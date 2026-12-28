@@ -12,7 +12,7 @@ FILES
 
   The .nes file holds the original game, so do not pass it on. On GitHub there is no .nes file, only the source
   and a patch that makes it from your own ROM (docs/PATCH.md there):
-  https://github.com/ucraneo83/Ghosts-n-Goblins-NES-Ultimate
+  https://github.com/ucraneo83/Ghosts-n-Goblins-NES-Enhanced
 
 HOW TO RUN IT
   An NES emulator, or a flash cartridge that knows the MMC3 board (mapper 4) with 8 KB of battery RAM and CHR RAM.
