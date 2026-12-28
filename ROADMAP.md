@@ -34,11 +34,11 @@ be reached; where one cannot, the measurements that show it go into `docs/`.
 - [x] Classic mode keeps the original 20 updates per second (SELECT in play, or in the options)
 
 ## Phase 4: play
-- [ ] Collisions, enemy behaviour (each one an option; Classic = original)
+- Collisions and enemy behaviour stay as in the original: other rules were dropped by the maintainer (2026-12-28)
 - Controls stay as in the original: steering in the air was proposed and declined (2026-12-27)
 - [ ] Checkpoints
 - [x] Difficulty: NORMAL (the original) or EASY (`docs/DIFFICULTY.md`)
-- [ ] A harder setting
+- A harder setting: dropped by the maintainer (2026-12-28)
 
 ## Phase 5: graphics (`docs/GRAPHICS.md`)
 - [x] Arcade look: colours of all sections, figures, title, map, intro and ending after the arcade game, measured surface by surface (build 7); moving fire and water; the
@@ -55,7 +55,7 @@ be reached; where one cannot, the measurements that show it go into `docs/`.
       every checkpoint inside a stage; after a game over what the original CONTINUE gives
 - [x] CONTINUE goes straight to the newest file
 - [x] Kept per file: section, round, weapon, lives, score, next bonus life, finished once
-- [ ] Kept per file: play time (the difficulty is an option for all files)
+- Play time in the files: dropped by the maintainer (2026-12-28). The difficulty is an option for all files
 - [x] Options (autosave, frame rate) and high score kept too
 - [x] Safe against power-off while saving: two copies with checksum and version; the older one is
       used when the newer one is damaged
