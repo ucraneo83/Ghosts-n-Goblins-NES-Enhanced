@@ -63,7 +63,7 @@ def changed():
             i = base - 0x8000 + 16 * t
             a, b = rom[bank * 0x4000 + i:][:16], rom[(bank + 8 if bank else 12) * 0x4000 + i:][:16]
             if a != b:
-                r[b] = palette
+                r.setdefault(b, palette)         # (the sets of the town hold the zombie, too: he keeps the first palette)
     return r
 
 
