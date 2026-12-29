@@ -22,7 +22,7 @@ described in `docs/PATCH.md`.
 
 ## Who made this
 The code of this project (tools, tests, documents) was built with Claude, from Anthropic, under the
-maintainer's supervision. It may be used by asking for permission and quoting the source. This makes no
+maintainer's supervision. What this project adds is licensed under PolyForm Noncommercial 1.0.0; see [LICENSE](LICENSE). This makes no
 claim over the original game, which belongs to Capcom.
 
 ## Credits

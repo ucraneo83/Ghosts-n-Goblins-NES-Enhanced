@@ -53,8 +53,7 @@ NOT TESTED
   - a whole game played by a person from start to end
 
 ABOUT THE CODE
-  The code of this project was built with Claude, from Anthropic, under the maintainer's supervision. It may be used
-  by asking for permission and quoting the source. The original game belongs to Capcom.
+  The code of this project was built with Claude, from Anthropic, under the maintainer's supervision. What this project adds is licensed under PolyForm Noncommercial 1.0.0; see the LICENSE file. The original game belongs to Capcom.
   Credits: Fair Knight by andrewjose (its published ROM map was used as a reference for addresses, none of its code),
   Reset Fix by TakuikaNinja (made the start-up fault known; our fix is our own), cc65, Mesen, and the MAME
   project's documentation of the arcade board.
