@@ -67,29 +67,6 @@ def ours():
     return names, all_
 
 
-def ribbon():
-    """where the data of the ribbon on the title lies: (bank, address, length), from src/patches.txt"""
-    r = []
-    for l in open(os.path.join(ROOT, "src/patches.txt"), encoding="utf-8"):
-        f = l.partition(";")[0].split()
-        if f and f[0] == "replace" and (f[2].startswith("ribbon_") or f[2] == "title_text.s"):
-            b, a = f[1].split(":")
-            x, y = (int(v, 16) for v in a.split("-"))
-            r.append((int(b), x, y - x + 1))
-    assert len(r) == 4
-    return r
-
-
-def with_ribbon(rom=ROM, ult=ULT):
-    """the original with the ribbon of the enhanced ROM on its title: four places of data, no code. For tests that compare the
-    whole picture memory; test/title.py proves with the untouched original that these places change nothing else"""
-    a, b = bytearray(open(rom, "rb").read()), open(ult, "rb").read()
-    for bank, at, n in ribbon():
-        i = at & 0x3FFF
-        a[16 + bank * 0x4000 + i:16 + bank * 0x4000 + i + n] = b[16 + (15 if bank == 7 else bank) * 0x4000 + i:][:n]
-    return bytes(a)
-
-
 class Hit(C.Structure):
     _fields_ = [("trap", u32), ("frame", u32), ("cyc", u64), ("a", u8), ("x", u8), ("y", u8), ("p", u8), ("s", u8)]
 

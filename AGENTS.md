@@ -43,7 +43,7 @@ In a ticket request count every emulator: `test/mesen.py` starts 2 at once. Read
 - Try a build under another name first: `OUT=.. W=.. LBL=..` for `tools/build-ult.sh`, `GNG_ROM=.. GNG_LBL=..` for the tests.
 - `finish` in `test/jobs.sh` cannot wait inside of a pipe.
 - The battery RAM is on only inside of `src/save.s` and `src/files.s`; `$7846-$7929` must stay `$78` (`docs/MMC3.md`).
-- The title is not the original's any more: it has ENHANCED in the frame. Tests that compare the whole picture use `with_ribbon()` (`test/nes.py`), the original with only that data; `test/title.py` uses the untouched one.
+- The title is the original's own (`test/title.py`); the word ENHANCED of builds 13 and 14 was removed at the user's wish. Do not bring it back.
 - Tests press A on the file screen by themselves (`Nes.files` in `test/nes.py`); `test/save.py` switches that off.
 - `/mnt/d` can be very slow while another session copies files: build with `OUT`, `W`, `LBL` on the WSL disk.
 - Shell variables inside `wsl.exe bash -c '...'` are expanded too early: put anything with `$` in a file.

@@ -45,7 +45,7 @@ be reached; where one cannot, the measurements that show it go into `docs/`.
       original look stays as an option
 - [x] Arthur never flickers (60 ticks)
 - [x] The weapon in a frame and the spare lives on the screen, as in the arcade
-- [x] ENHANCED on the title, in the manner of the logo (build 13)
+- ENHANCED on the title was in builds 13 and 14 and removed at the user's wish (build 15)
 - [ ] Redrawn figures
 - [ ] Seen on a real television
 

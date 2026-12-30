@@ -73,6 +73,8 @@ call 7:E55F a_end
 call 7:DB84 a_move                ; walking, climbing, jumping
 call 7:E288 a_move                ; falling
 call 7:E532 a_move                ; walking by himself
+asm  7:DD26 jmp LE171              ; a slip of the original: hit while ducking in armour. LE171 does not come back, so the JSR there left
+                                  ; two bytes on his stack each time; after 11 such hits in one life the game stopped (test/stack.py)
 call 7:DF04 a_rise                ; was ldy $0607,x
 asm  7:DF0B sbc a:a_step          ; was sbc $DEFD,y
 asm  7:DF27 sbc a:a_step          ; the camera goes up with him
@@ -141,9 +143,3 @@ replace 4:BE66-BE86 at_devil.s
 replace 4:A5AD-A5B1 at_knight.s
 replace 4:AE89-AE8D at_satan.s
 replace 7:D38D-D395 at_clock.s
-
-; --- ENHANCED on the title (tools/ribbon.py): only data
-replace 0:9CC0-9E5F ribbon_tiles.inc
-replace 3:8302-830E ribbon_row1.inc
-replace 3:8316-8322 ribbon_row2.inc
-replace 7:C80C-C80F title_text.s

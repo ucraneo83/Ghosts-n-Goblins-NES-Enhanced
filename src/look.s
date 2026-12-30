@@ -122,8 +122,8 @@ intro_colours:
 ; section -> its first line in the table, and how many it changes between (0, 1 or 3 = one, two, four)
 look_first: .byte 0, 1, 5, 6, 7, 8, 12, 13, 14, 14, 15, 19, 19, 20
 look_moves: .byte 0, 3, 0, 0, 0, 3,  0,  0,  0,  0,  3,  0,  0,  0
-title_arcade:                   ; the menu, with red and blue for the lower half of ENHANCED; the logo: white and red with a blue shadow, in a red frame. The ending uses these colours too: violet for the princess's hair
-        colours $162C11, $161130, $002800, $002500, $162004, $32162D, $173716, $16102A
+title_arcade:                   ; the logo: white and red with a blue shadow, in a red frame. The ending uses these colours too: violet for the princess's hair
+        colours $002C00, $161130, $002800, $002500, $162004, $32162D, $173716, $16102A
 look_table:
         colours $08170A, $0A1928, $2D0032, $322D0A, FIGURES     ; 0  graveyard: the stones that stop Arthur have the colour of his armour
         colours $08170A, $0A1929, $021C21, $071727, FIGURES     ; 1  forest, water

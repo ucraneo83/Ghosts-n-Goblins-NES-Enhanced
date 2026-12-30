@@ -216,10 +216,6 @@ for y, l in enumerate(CORNER):
     bank[0][0x6F0 + y] = sum((int(c) & 1) << 7 - x for x, c in enumerate(l))
     bank[0][0x6F8 + y] = sum((int(c) >> 1) << 7 - x for x, c in enumerate(l))
 
-# ENHANCED on the title (tools/ribbon.py), the same in both looks
-ribbon = open(f"{sys.argv[2]}/ribbon.bin", "rb").read()
-bank[0][0x1CC0:0x1CC0 + len(ribbon)] = ribbon
-
 for b, d in bank.items():
     open(f"{sys.argv[2]}/art{b}.bin", "wb").write(d)
 print("art: " + ", ".join(f"{k} {v} tiles" for k, v in done.items()))

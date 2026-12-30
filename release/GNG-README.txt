@@ -3,7 +3,7 @@ GHOSTS'N GOBLINS - ENHANCED (NES)
 The 1986 NES game (USA version), improved for the NES itself: 60 pictures a second instead of 20 at the same
 game speed, three save files with autosave, colours after the arcade game, and an easier setting.
 
-Current build: 14, CRC32 78D2A3A1, 2026-12-27
+Current build: 15, CRC32 DA4EA844, 2026-12-30
 
 FILES
   Ghosts'n Goblins - Enhanced.nes  the game. It always has this name, so your saves keep working with new builds
@@ -45,6 +45,7 @@ WHAT CHANGED
   - DIFFICULTY: EASY gives 5 lives instead of 3, twice as long without harm after a hit, the clock at half
     speed, and your armour back at every checkpoint. NORMAL is the original.
   - The game always starts after power-on; the original sometimes stays black.
+  - The original stops after about a dozen hits in armour while ducking, all in one life. This one goes on.
   Levels, enemies, music, sound effects and Arthur's jump are the original's.
 
 NOT TESTED
@@ -70,3 +71,4 @@ BUILDS
   12  897F7479   2026-12-27   graveyard: the tombstones that stop Arthur are light, fence and crosses dark
   13  9FE980A2   2026-12-27   ENHANCED on the title, in the manner of the logo; the game itself is that of build 12
   14  78D2A3A1   2026-12-27   weapon, fire and bats keep their blue everywhere; weapon in the middle of its frame, which no longer flickers
+  15  DA4EA844   2026-12-30   the title is the original's own again; a rare stop of the original game corrected (many hits while ducking)

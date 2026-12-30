@@ -7,7 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nes import ROM, ULT, L, Nes, labels, with_ribbon
+from nes import ROM, ULT, L, Nes, labels
 
 lab = labels()
 fails = 0
@@ -155,7 +155,7 @@ def part_stacks():
 
 def part_reset():
     """the reset button in the middle of play: both ROMs come back to the same title, with the high score kept"""
-    a, b = to_play(Nes(with_ribbon())), to_play(Nes(ULT))          # (the ribbon on the title: test/title.py)
+    a, b = to_play(Nes(ROM)), to_play(Nes(ULT))
     for i in range(400):
         a.hold("right+b" if i % 9 < 5 else "right")
         a.step()

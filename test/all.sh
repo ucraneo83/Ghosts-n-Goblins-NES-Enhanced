@@ -49,9 +49,11 @@ for s in intro 0,1,2,3 4,5,6,7 8,9,10,8:32 11,12,13; do job t_look_$s test/look.
 for s in 0,1,2,3 4,5,6 7,8,9,10 11,12,13; do job t_look_figures_$s test/look.py --figures $s; done
 job t_look_stones test/look.py --stones
 job t_look_weapon test/look.py --weapon
-for s in "picture files" demo:nes demo:arcade two:nes two:arcade cross:nes cross:arcade lance; do      # ENHANCED on the title
-  job t_title_$(echo ${s%% *} | tr : _) test/title.py $s
+for s in "0 1 1:1 2 3" "0:6 0:16 4 5 5:9 6:0 7 7:11 8 8:1" 8:32 10:22 "11 11:17 11:27 12:7" "12 12:29 13"; do      # every weapon against every enemy
+  job t_weapons_$(echo ${s%% *} | tr : _) test/weapons.py $s
 done
+job t_stack test/stack.py                          # hit again and again while ducking
+job t_title test/title.py                          # the title is the original's
 job t_look_load test/load.py --arcade --frames 900 --sections 0,1,3,7,9,12
 job t_look_load2 test/load.py --arcade --frames 900 --seeds 2,3 --sections 0:18,6:0,8:32,10:22,12:7,13:0
 job t_nmi test/sprites.py nmi 150

@@ -30,7 +30,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nes import ROM, ROOT, ULT, L, Nes, labels, ours, with_ribbon
+from nes import ROM, ROOT, ULT, L, Nes, labels, ours
 
 LAB = labels()
 
@@ -103,7 +103,7 @@ def settle(b, a):
 
 class Pair:
     def __init__(s, a, b, real):
-        s.g = Nes(with_ribbon() if (a, b) == (ROM, ULT) else a), Nes(b)      # (the title has a ribbon: test/title.py)
+        s.g = Nes(a), Nes(b)
         s.real, s.late, s.lates, s.sounds, s.noisy = real, 0, 0, 0, False
         s.open, s.done, s.unfinished, s.most, s.syncs, s.loose, s.alone = [[], []], [[], []], [0, 0], 0, 0, None, 0
         for g in s.g:                       # the first NMI

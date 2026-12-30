@@ -2,6 +2,13 @@
 
 The ROM is always called `Ghosts'n Goblins - Enhanced.nes`.
 
+## Build 15, 2026-12-30, CRC32 DA4EA844
+- Title: the word ENHANCED is gone, the title is the original's own again (the user's wish).
+- Corrected, a slip of the original: when Arthur was hit in armour while ducking, two bytes stayed on the stack of his task (`JSR` instead of `JMP` at
+  `$DD26`). After about a dozen such hits in one life, each with new armour, the game stopped. The original stops at the 12th, build 14 at the 11th;
+  now nothing is lost. One byte of the program is different, everything else is that of build 14. New test: `test/stack.py`.
+- New test `test/weapons.py`: every weapon against every kind of enemy that can be brought to it, bosses included. Each hit does the same as in the original.
+
 ## Build 14, 2026-12-27, CRC32 78D2A3A1
 Only the arcade look, after play notes; the game itself is that of build 13.
 - Corrected: weapon, fire and bats turned violet when Arthur walked from the graveyard into the forest, in the town, and whenever the dragon or Satan

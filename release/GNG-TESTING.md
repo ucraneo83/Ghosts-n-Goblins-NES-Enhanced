@@ -1,6 +1,6 @@
 # Ghosts'n Goblins - Enhanced: testing guide
 
-Build 14, CRC32 78D2A3A1, 2026-12-27. File: `Ghosts'n Goblins - Enhanced.nes`.
+Build 15, CRC32 DA4EA844, 2026-12-30. File: `Ghosts'n Goblins - Enhanced.nes`.
 
 The 1986 NES game at 60 pictures a second instead of 20, with three save files, colours after the arcade game and an easier setting. Levels, enemies, music and Arthur's jump are the original's. How to run it, the buttons and the list of builds are in `GNG-README.txt`.
 
@@ -10,7 +10,7 @@ The 1986 NES game at 60 pictures a second instead of 20, with three save files, 
 To see the real ending you have to finish the game twice, as in the original: after the first time it sends you back to the beginning.
 
 ## What to try
-1. **First start.** The title says ENHANCED in the frame below the logo (new in build 13). Can you read it well on your screen? Then choose 1 PLAYER, an empty file, and watch the intro. Does Arthur put on steel armour?
+1. **First start.** The title is the original's own (builds 13 and 14 had an extra word there). Choose 1 PLAYER, an empty file, and watch the intro. Does Arthur put on steel armour?
 2. **Smoothness.** Walk, jump and climb, then press SELECT: the picture changes to the original 20 a second. Press it again for 60. The speed of the game must be the same with both.
 3. **Saving.** Go past the middle of a stage; the game saves there by itself, without a sign on the screen. Close the emulator completely, start again and choose CONTINUE. You should be at the beginning of that section with your weapon, lives and score.
 4. **Files.** Copy one, erase one, start another one. Is the right one still there afterwards?
