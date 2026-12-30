@@ -10,6 +10,10 @@ half-built sprites are gone; three save files with autosave; colours after the a
 **Tested** in Mesen and in the project's own NES core; stage 1 also in QuickNES, the core RetroArch has on telephones and
 handhelds. **Not tested yet:** a real console or flash cartridge, other emulators, and a whole game played by a person from start to end (`docs/COMPATIBILITY.md`).
 
+## AI disclosure
+
+What this project adds was written with Claude, an AI model from Anthropic, under the maintainer's supervision.
+
 ## Playing
 Apply `patches/Ghosts'n Goblins - Enhanced.bps` to your own ROM (`docs/PATCH.md`), then read `docs/MANUAL.md`.
 
