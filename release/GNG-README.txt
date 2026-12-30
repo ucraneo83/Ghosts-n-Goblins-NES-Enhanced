@@ -16,7 +16,7 @@ FILES
 
 HOW TO RUN IT
   An NES emulator, or a flash cartridge that knows the MMC3 board (mapper 4) with 8 KB of battery RAM and CHR RAM.
-  Set it to NTSC. We tested it in Mesen only; other emulators should work, and it helps to hear which ones do.
+  Set it to NTSC. We tested it in Mesen, and stage 1 in QuickNES (RetroArch); other emulators should work, and it helps to hear which ones do.
   The game saves like a cartridge with a battery (.sav or .srm). RetroArch writes that file when the game is
   closed: use "Close Content", or set Settings > Saving > SaveRAM Autosave Interval.
 
@@ -49,7 +49,7 @@ WHAT CHANGED
 
 NOT TESTED
   - a real NES or a flash cartridge
-  - emulators other than Mesen
+  - emulators other than Mesen and QuickNES
   - a whole game played by a person from start to end
 
 ABOUT THE CODE

@@ -7,11 +7,13 @@ save slots with autosave, and a Classic mode.
 **State: build 14. Arthur, the camera and the picture run at 60 instead of 20 a second, at the original speed;
 half-built sprites are gone; three save files with autosave; colours after the arcade game (the original ones are an option); an easier setting.** See `ROADMAP.md`, `CHANGELOG.md` and `docs/`.
 
-**Tested** in Mesen and in the project's own NES core. **Not tested yet:** a real console or flash cartridge, other
-emulators, and a whole game played by a person from start to end (`docs/COMPATIBILITY.md`).
+**Tested** in Mesen and in the project's own NES core; stage 1 also in QuickNES, the core RetroArch has on telephones and
+handhelds. **Not tested yet:** a real console or flash cartridge, other emulators, and a whole game played by a person from start to end (`docs/COMPATIBILITY.md`).
 
 ## Playing
 Apply `patches/Ghosts'n Goblins - Enhanced.bps` to your own ROM (`docs/PATCH.md`), then read `docs/MANUAL.md`.
+
+All builds with checksum and date: `release/GNG-README.txt`, at the end.
 
 ## Building
 Needs your own ROM as `roms/original/gng-usa.nes` (CRC32 `87ED54AA` with header, `B4E4879E` without),
