@@ -5,7 +5,7 @@ Build 15, CRC32 DA4EA844, 2026-12-30. File: `Ghosts'n Goblins - Enhanced.nes`.
 The 1986 NES game at 60 pictures a second instead of 20, with three save files, colours after the arcade game and an easier setting. Levels, enemies, music and Arthur's jump are the original's. How to run it, the buttons and the list of builds are in `GNG-README.txt`.
 
 ## What we need most
-**A whole game, from start to end.** Our automatic tests go through every stage and to the ending, but with an Arthur who cannot be harmed. Nobody has played it through yet. EASY is fine for that: 5 lives and more time.
+**A whole game, from start to end.** Our automatic tests go through every stage and to the ending, but with an Arthur who cannot be harmed. EASY is fine for that: 5 lives and more time.
 
 To see the real ending you have to finish the game twice, as in the original: after the first time it sends you back to the beginning.
 
